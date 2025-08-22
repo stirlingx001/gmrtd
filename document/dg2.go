@@ -42,6 +42,7 @@ type BiometricHeaderTemplate struct {
 	BiometricType     []byte // optional
 	BiometricSubType  []byte // optional (for DG2)
 	CreationDateTime  []byte // optional
+	Reserves          []byte // optional 0x84
 	ValidityPeriod    []byte // optional
 	PID               []byte // optional
 	FormatOwner       []byte // required
@@ -206,6 +207,7 @@ func processBHT(node tlv.TlvNode) BiometricHeaderTemplate {
 	out.BiometricType = node.GetNode(0x81).GetValue()
 	out.BiometricSubType = node.GetNode(0x82).GetValue()
 	out.CreationDateTime = node.GetNode(0x83).GetValue()
+	out.Reserves = node.GetNode(0x84).GetValue()
 	out.ValidityPeriod = node.GetNode(0x85).GetValue()
 	out.PID = node.GetNode(0x86).GetValue()
 	out.FormatOwner = node.GetNode(0x87).GetValue()
