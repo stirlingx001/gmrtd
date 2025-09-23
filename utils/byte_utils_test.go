@@ -7,6 +7,29 @@ import (
 	"testing"
 )
 
+func TestTrimLeadingZeroBytes(t *testing.T) {
+	testCases := []struct {
+		data []byte
+		exp  []byte
+	}{
+		{
+			data: []byte{0, 0, 0, 0, 0, 1},
+			exp:  []byte{1},
+		},
+		{
+			data: []byte{0, 0, 0, 0, 0},
+			exp:  []byte{},
+		},
+	}
+	for _, tc := range testCases {
+		act := TrimLeadingZeroBytes(tc.data)
+
+		if !bytes.Equal(act, tc.exp) {
+			t.Errorf("data mismatch (exp:%x, act:%x)", tc.exp, act)
+		}
+	}
+}
+
 func TestParseAsn1(t *testing.T) {
 	testCases := []struct {
 		data      []byte
@@ -75,19 +98,6 @@ func TestXorBytesErr(t *testing.T) {
 	in2 := []byte{0x00, 0xFF, 0x00}
 
 	_ = XorBytes(in1, in2)
-
-	// Never reaches here if panic
-	t.Errorf("expected panic, but didn't get")
-}
-
-func TestVerifyByteLengthErr(t *testing.T) {
-	// No need to check whether `recover()` is nil. Just turn off the panic.
-	defer func() { _ = recover() }()
-
-	var bytes []byte = []byte{0x12, 0x34, 0x56}
-
-	// NB trigger panic by specifying +1 length requirement
-	VerifyByteLength(bytes, len(bytes)+1)
 
 	// Never reaches here if panic
 	t.Errorf("expected panic, but didn't get")
@@ -214,6 +224,16 @@ func TestGetByteFromBuffer(t *testing.T) {
 		if actByte != expByte {
 			t.Errorf("GetByteFromBuffer data differs to expected (act:%x, exp:%x)", actByte, expByte)
 		}
+	}
+}
+
+func TestGetByteFromBufferErr(t *testing.T) {
+	var buf *bytes.Buffer = bytes.NewBuffer([]byte{})
+
+	// NB error expected as buffer contains no data
+	_, err := GetByteFromBuffer(buf)
+	if err == nil {
+		t.Errorf("error expected")
 	}
 }
 

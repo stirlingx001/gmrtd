@@ -1,5 +1,40 @@
 # Changelog
 
+## [0.8.0](https://github.com/gmrtd/gmrtd/compare/v0.7.0...v0.8.0) (2025-09-07)
+
+
+### Features
+
+* [fixes [#67](https://github.com/gmrtd/gmrtd/issues/67)] update DE Master List to Aug 2025 version ([#68](https://github.com/gmrtd/gmrtd/issues/68)) ([7c12bb3](https://github.com/gmrtd/gmrtd/commit/7c12bb30b6fb5460afabcc5613918f1d7191136d))
+
+## [0.7.0](https://github.com/gmrtd/gmrtd/compare/v0.6.1...v0.7.0) (2025-09-04)
+
+
+### Features
+
+* (ECDSA) Active auth signature validation ([#62](https://github.com/gmrtd/gmrtd/issues/62)) ([468430c](https://github.com/gmrtd/gmrtd/commit/468430c7bd763d6e5903ccd73814b65fb20e064b))
+
+## [0.6.1](https://github.com/gmrtd/gmrtd/compare/v0.6.0...v0.6.1) (2025-08-25)
+
+
+### Bug Fixes
+
+* only consider EC keys (getIcPubKeyECForCAM) ([#48](https://github.com/gmrtd/gmrtd/issues/48)) ([8906cca](https://github.com/gmrtd/gmrtd/commit/8906cca08c515874730cc8e8ba62594ab48bddf7))
+
+## [0.6.0](https://github.com/gmrtd/gmrtd/compare/v0.5.0...v0.6.0) (2025-08-22)
+
+
+### Features
+
+* add pcsc-reader app ([#41](https://github.com/gmrtd/gmrtd/issues/41)) ([fe3f726](https://github.com/gmrtd/gmrtd/commit/fe3f7265fede495c525bd67d02ffb69498be7764))
+
+## [0.5.0](https://github.com/gmrtd/gmrtd/compare/v0.4.0...v0.5.0) (2025-08-19)
+
+
+### Features
+
+* add support for ISO-39794 ([#38](https://github.com/gmrtd/gmrtd/issues/38)) ([ad82044](https://github.com/gmrtd/gmrtd/commit/ad8204401fd827bd91c99eb6fb283620b18c1c1a))
+
 ## [0.4.0](https://github.com/gmrtd/gmrtd/compare/v0.3.1...v0.4.0) (2025-08-16)
 
 
